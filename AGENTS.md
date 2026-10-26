@@ -86,3 +86,21 @@ Style Guide (этап 4.1)
 - Где применяется: файл practices/practice_03/lab/demo/service.py. Проверьте, что все публичные функции имеют докстроки, соблюден snake_case и формат пустых строк.
 
 Ссылка на файл выдержки: practices/practice_03/lab/demo/STYLEGUIDE.md
+
+---
+
+Practice 04: среда агента, skill и MCP
+
+Цель и границы изменений
+- Разрешено править только код сервиса в practices/practice_03/lab/demo/service.py.
+- Запрещено менять tests и Makefile: practices/practice_03/lab/demo/test_service.py и все Makefile-файлы остаются без изменений.
+
+Команды проверки
+- Точечный запуск тестов демо:
+  - make -C practices/practice_03/lab/demo test
+
+Загружаемые skills
+- TDD (Test-Driven Development): нужен для дисциплины разработки через тесты — ориентируемся на публичный интерфейс subscribe(name) и состояние subscribers, избегаем завязки на детали реализации. Тесты в этой практике менять нельзя, skill используется как методология выполнения правок в service.py.
+
+Используемый MCP tool
+- read: для безопасного чтения файлов проекта (README/Makefile/tests/service.py) перед внесением правок и для самопроверки пути и ограничений.

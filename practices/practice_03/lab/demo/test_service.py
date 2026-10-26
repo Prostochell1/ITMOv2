@@ -19,7 +19,11 @@ class SubscribeTest(unittest.TestCase):
         subscribe("Ann")
         self.assertEqual(len(subscribers), 1)
 
+    def test_name_too_long_raises(self):
+        long_name = "a" * 65
+        with self.assertRaisesRegex(ValueError, "name too long"):
+            subscribe(long_name)
+
 
 if __name__ == "__main__":
     unittest.main()
-

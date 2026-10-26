@@ -1,4 +1,4 @@
-"""Notify Mini service primitives.
+"""Notify Mini service primitives. 
 
 This module manages a simple in-memory set of subscribers and exposes a
 minimal API for subscribing and querying the list.
@@ -14,6 +14,8 @@ def subscribe(name):
     """
     if not name.strip():
         raise ValueError("empty name")
+    if len(name.strip()) > 64:
+        raise ValueError("name too long")
     subscribers.add(name.strip())
     return {"subscribed": True}
 
