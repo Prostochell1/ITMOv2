@@ -33,3 +33,17 @@ def list_subscribers():
 def count():
     """Return the number of unique subscribers."""
     return len(subscribers)
+
+
+def unsubscribe(name):
+    """Unsubscribe a non-empty name. Returns status dict.
+
+    Raises ValueError on empty/whitespace-only names.
+    """
+    if not name.strip():
+        raise ValueError("empty name")
+    cleaned = name.strip()
+    if cleaned in subscribers:
+        subscribers.remove(cleaned)
+        return {"unsubscribed": True}
+    return {"unsubscribed": False}
