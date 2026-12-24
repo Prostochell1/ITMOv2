@@ -11,13 +11,24 @@ class SubscribeTest(unittest.TestCase):
         self.assertEqual(subscribers, {"Ann"})
 
     def test_empty(self):
-        with self.assertRaises(ValueError):
-            subscribe(" ")
+        for value in ("", " ", "\t\n"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "empty name"):
+                subscribe(value)
+            self.assertEqual(subscribers, set())
 
     def test_duplicate(self):
         subscribe("Ann")
+        subscribe(" Ann ")
+        self.assertEqual(subscribers, {"Ann"})
+
+    def test_strip(self):
+        subscribe(" Ann ")
+        self.assertEqual(subscribers, {"Ann"})
+
+    def test_case_sensitive(self):
         subscribe("Ann")
-        self.assertEqual(len(subscribers), 1)
+        subscribe("ann")
+        self.assertEqual(subscribers, {"Ann", "ann"})
 
 
 if __name__ == "__main__":

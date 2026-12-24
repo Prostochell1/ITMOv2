@@ -1,3 +1,5 @@
+"""Notify Mini: учебная реализация подписки, без БД и HTTP API."""
+
 subscribers = set()
 
 
