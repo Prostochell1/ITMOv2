@@ -1,0 +1,74 @@
+{
+  "timestamp": "2026-12-24T09:33:18.300Z",
+  "status": "FAIL",
+  "total": 15,
+  "results": [
+    {
+      "name": "decimal comma",
+      "status": "FAIL",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'distance',\n+   'limit',\n+   'prices.Tritanium',\n+   'taxPercent'\n+ ]\n- []\n"
+    },
+    {
+      "name": "decimal dot",
+      "status": "PASS"
+    },
+    {
+      "name": "empty is not zero",
+      "status": "FAIL",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'prices.Pyerite'\n+ ]\n- []\n"
+    },
+    {
+      "name": "multiple separators",
+      "status": "PASS"
+    },
+    {
+      "name": "mixed separators",
+      "status": "PASS"
+    },
+    {
+      "name": "exponent",
+      "status": "FAIL",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'limit'\n- ]\n"
+    },
+    {
+      "name": "hex",
+      "status": "FAIL",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'limit'\n- ]\n"
+    },
+    {
+      "name": "not finite",
+      "status": "PASS"
+    },
+    {
+      "name": "internal spaces",
+      "status": "PASS"
+    },
+    {
+      "name": "empty fleet",
+      "status": "PASS"
+    },
+    {
+      "name": "fleet at limit and duplicates",
+      "status": "PASS"
+    },
+    {
+      "name": "fleet order",
+      "status": "PASS"
+    },
+    {
+      "name": "fleet over limit",
+      "status": "FAIL",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'ships'\n- ]\n"
+    },
+    {
+      "name": "unknown ship",
+      "status": "FAIL",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'ships'\n- ]\n"
+    },
+    {
+      "name": "unknown ore",
+      "status": "FAIL",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'ore'\n- ]\n"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-24T10:00:39.553Z",
+  "status": "PASS",
+  "results": [
+    {
+      "name": "frontend tests",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "\n> moon-mining-frontend@1.0.0 test\n> vitest run\n\n\n RUN  v5.1.1 C:/Users/Artur/Documents/AI_HW8_OOP_1Lab_frontend/lib/lib/frontend\n\n ✓ src/domain.test.ts (33 tests) 23ms\n ✓ src/App.test.tsx (8 tests) 2413ms\n   ✓ Moon Mining calculator (8)\n     ✓ loads catalog and displays initial empty result 427ms\n     ✓ validates required values without sending a request 363ms\n     ✓ renders network error and supports retry 357ms\n     ✓ adds, reorders and removes fleet ships 534ms\n ✓ src/Http.test.tsx (12 tests) 5544ms\n   ✓ passes the complete user scenario via mocked HTTP and marks changed results stale 911ms\n   ✓ blocks double clicks, Enter and direct form resubmission while waiting 641ms\n   ✓ changes contract type and rejects invalid numeric input 501ms\n   ✓ submits decimal commas as JSON numbers and keeps empty prices distinct from zero 1392ms\n   ✓ blocks ambiguous decimal input without sending POST 556ms\n\n Test Files  3 passed (3)\n      Tests  53 passed (53)\n   Start at  13:00:17\n   Duration  12.47s (tests 33%, environment 32%, import 26%, setup 8%, transform 1%)\n\n"
+    },
+    {
+      "name": "frontend build",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "\n> moon-mining-frontend@1.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 740 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.58 kB │ gzip:  0.40 kB\ndist/assets/index-qs-v_mHp.css  203.80 kB │ gzip: 30.66 kB\ndist/assets/index-CBt-OGk1.js   326.30 kB │ gzip: 99.90 kB\n\n✓ built in 489ms\n"
+    },
+    {
+      "name": "skill cases",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "{\n  \"timestamp\": \"2026-12-24T10:00:37.907Z\",\n  \"status\": \"PASS\",\n  \"total\": 15,\n  \"results\": [\n    {\n      \"name\": \"decimal comma\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"decimal dot\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"empty is not zero\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"multiple separators\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"mixed separators\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"exponent\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"hex\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"not finite\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"internal spaces\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"empty fleet\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"fleet at limit and duplicates\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"fleet order\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"fleet over limit\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"unknown ship\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"unknown ore\",\n      \"status\": \"PASS\"\n    }\n  ]\n}\nReport: C:\\Users\\Artur\\Documents\\AI_HW8_OOP_1Lab_frontend\\lib\\lib\\docs\\practice-04\\evidence\\skill-cases.json\n"
+    },
+    {
+      "name": "MCP protocol tests",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "✔ stdio tool matches shared validator, handles errors and remains usable (634.3458ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1306.602\n"
+    },
+    {
+      "name": "hook unit tests",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "✔ matches edits in project and skips reads, failures, docs and external paths (2.1787ms)\n✔ returns measured FAIL and PASS to agent and preserves existing result (1.7808ms)\n✔ queues concurrent edits and handles array content (0.4098ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 119.458\n"
+    }
+  ]
+}

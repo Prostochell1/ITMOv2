@@ -1,0 +1,597 @@
+{
+  "timestamp": "2026-12-24T09:38:49.448Z",
+  "status": "PASS",
+  "transport": "MCP stdio SDK client (not an OpenCode agent call)",
+  "tools": [
+    {
+      "name": "validate_contract_parameters",
+      "title": "Validate Moon Mining form parameters",
+      "description": "Check form parameters against the supplied catalog with the same validator as the frontend. Decimal fields are strings and accept comma or dot. Returns field errors or a normalized HTTP request; never calculates profit or contacts the API. The supplied catalog is not independently verified.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "contractType": {
+                "type": "string",
+                "enum": [
+                  "time",
+                  "volume"
+                ]
+              },
+              "limit": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "beltName": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "ore": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "distance": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "ships": {
+                "maxItems": 5000,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "placement": {
+                "type": "string",
+                "enum": [
+                  "shared",
+                  "separate"
+                ]
+              },
+              "taxPercent": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "prices": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              }
+            },
+            "required": [
+              "contractType",
+              "limit",
+              "beltName",
+              "ore",
+              "distance",
+              "ships",
+              "placement",
+              "taxPercent",
+              "prices"
+            ],
+            "additionalProperties": false
+          },
+          "catalog": {
+            "type": "object",
+            "properties": {
+              "contractTypes": {
+                "minItems": 1,
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "placements": {
+                "minItems": 1,
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "ores": {
+                "minItems": 1,
+                "maxItems": 1000,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "unitVolume": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "mineralOutput": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      "additionalProperties": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "unitVolume",
+                    "mineralOutput"
+                  ]
+                }
+              },
+              "ships": {
+                "minItems": 1,
+                "maxItems": 1000,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "capacity": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "speed": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "rentPerHour": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "capacity",
+                    "speed",
+                    "rentPerHour"
+                  ]
+                }
+              },
+              "minerals": {
+                "maxItems": 1000,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "limits": {
+                "type": "object",
+                "properties": {
+                  "maxShips": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 5000
+                  },
+                  "maxTime": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "maxVolume": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "maxDistance": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "maxPrice": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "maxShips",
+                  "maxTime",
+                  "maxVolume",
+                  "maxDistance",
+                  "maxPrice"
+                ]
+              }
+            },
+            "required": [
+              "contractTypes",
+              "placements",
+              "ores",
+              "ships",
+              "minerals",
+              "limits"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "parameters",
+          "catalog"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "calls": [
+    {
+      "name": "success",
+      "input": {
+        "parameters": {
+          "contractType": "time",
+          "limit": "6",
+          "beltName": "Пояс A",
+          "ore": "Veldspar",
+          "distance": "4",
+          "ships": [
+            "Venture"
+          ],
+          "placement": "shared",
+          "taxPercent": "5,5",
+          "prices": {
+            "Tritanium": "0,0",
+            "Pyerite": ""
+          }
+        },
+        "catalog": {
+          "contractTypes": [
+            "time",
+            "volume"
+          ],
+          "placements": [
+            "shared",
+            "separate"
+          ],
+          "ores": [
+            {
+              "id": "Veldspar",
+              "unitVolume": 0.1,
+              "mineralOutput": {
+                "Tritanium": 200
+              }
+            }
+          ],
+          "ships": [
+            {
+              "id": "Venture",
+              "capacity": 400,
+              "speed": 4,
+              "rentPerHour": 1000
+            },
+            {
+              "id": "Epithal",
+              "capacity": 3000,
+              "speed": 2,
+              "rentPerHour": 500
+            }
+          ],
+          "minerals": [
+            "Tritanium",
+            "Pyerite",
+            "Mexallon",
+            "Isogen"
+          ],
+          "limits": {
+            "maxShips": 2,
+            "maxTime": 10000,
+            "maxVolume": 1000000,
+            "maxDistance": 1000,
+            "maxPrice": 1000000
+          }
+        }
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"valid\":true,\"errors\":{},\"request\":{\"contractType\":\"time\",\"limit\":6,\"beltName\":\"Пояс A\",\"ore\":\"Veldspar\",\"distance\":4,\"ships\":[\"Venture\"],\"placement\":\"shared\",\"taxPercent\":5.5,\"prices\":{\"Tritanium\":0,\"Pyerite\":null}}}"
+          }
+        ],
+        "structuredContent": {
+          "valid": true,
+          "errors": {},
+          "request": {
+            "contractType": "time",
+            "limit": 6,
+            "beltName": "Пояс A",
+            "ore": "Veldspar",
+            "distance": 4,
+            "ships": [
+              "Venture"
+            ],
+            "placement": "shared",
+            "taxPercent": 5.5,
+            "prices": {
+              "Tritanium": 0,
+              "Pyerite": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "invalid parameters",
+      "input": {
+        "parameters": {
+          "contractType": "time",
+          "limit": "1,2,3",
+          "beltName": "Пояс A",
+          "ore": "Veldspar",
+          "distance": "4",
+          "ships": [
+            "Unknown"
+          ],
+          "placement": "shared",
+          "taxPercent": "0",
+          "prices": {
+            "Tritanium": "4",
+            "Pyerite": "10",
+            "Mexallon": "70",
+            "Isogen": "150"
+          }
+        },
+        "catalog": {
+          "contractTypes": [
+            "time",
+            "volume"
+          ],
+          "placements": [
+            "shared",
+            "separate"
+          ],
+          "ores": [
+            {
+              "id": "Veldspar",
+              "unitVolume": 0.1,
+              "mineralOutput": {
+                "Tritanium": 200
+              }
+            }
+          ],
+          "ships": [
+            {
+              "id": "Venture",
+              "capacity": 400,
+              "speed": 4,
+              "rentPerHour": 1000
+            },
+            {
+              "id": "Epithal",
+              "capacity": 3000,
+              "speed": 2,
+              "rentPerHour": 500
+            }
+          ],
+          "minerals": [
+            "Tritanium",
+            "Pyerite",
+            "Mexallon",
+            "Isogen"
+          ],
+          "limits": {
+            "maxShips": 2,
+            "maxTime": 10000,
+            "maxVolume": 1000000,
+            "maxDistance": 1000,
+            "maxPrice": 1000000
+          }
+        }
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"valid\":false,\"errors\":{\"limit\":\"Укажите число больше нуля и не больше 10000.\",\"ships\":\"Выберите корабли из каталога.\"},\"request\":null}"
+          }
+        ],
+        "structuredContent": {
+          "valid": false,
+          "errors": {
+            "limit": "Укажите число больше нуля и не больше 10000.",
+            "ships": "Выберите корабли из каталога."
+          },
+          "request": null
+        }
+      }
+    },
+    {
+      "name": "malformed structure",
+      "input": {
+        "parameters": {
+          "contractType": "time",
+          "limit": "6",
+          "beltName": "Пояс A",
+          "ore": "Veldspar",
+          "distance": "4",
+          "ships": "Venture",
+          "placement": "shared",
+          "taxPercent": "0",
+          "prices": {
+            "Tritanium": "4",
+            "Pyerite": "10",
+            "Mexallon": "70",
+            "Isogen": "150"
+          }
+        },
+        "catalog": {
+          "contractTypes": [
+            "time",
+            "volume"
+          ],
+          "placements": [
+            "shared",
+            "separate"
+          ],
+          "ores": [
+            {
+              "id": "Veldspar",
+              "unitVolume": 0.1,
+              "mineralOutput": {
+                "Tritanium": 200
+              }
+            }
+          ],
+          "ships": [
+            {
+              "id": "Venture",
+              "capacity": 400,
+              "speed": 4,
+              "rentPerHour": 1000
+            },
+            {
+              "id": "Epithal",
+              "capacity": 3000,
+              "speed": 2,
+              "rentPerHour": 500
+            }
+          ],
+          "minerals": [
+            "Tritanium",
+            "Pyerite",
+            "Mexallon",
+            "Isogen"
+          ],
+          "limits": {
+            "maxShips": 2,
+            "maxTime": 10000,
+            "maxVolume": 1000000,
+            "maxDistance": 1000,
+            "maxPrice": 1000000
+          }
+        }
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool validate_contract_parameters: Invalid input: expected array, received string at parameters.ships"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "name": "success after error",
+      "input": {
+        "parameters": {
+          "contractType": "time",
+          "limit": "6",
+          "beltName": "Пояс A",
+          "ore": "Veldspar",
+          "distance": "4",
+          "ships": [
+            "Venture"
+          ],
+          "placement": "shared",
+          "taxPercent": "0",
+          "prices": {
+            "Tritanium": "4",
+            "Pyerite": "10",
+            "Mexallon": "70",
+            "Isogen": "150"
+          }
+        },
+        "catalog": {
+          "contractTypes": [
+            "time",
+            "volume"
+          ],
+          "placements": [
+            "shared",
+            "separate"
+          ],
+          "ores": [
+            {
+              "id": "Veldspar",
+              "unitVolume": 0.1,
+              "mineralOutput": {
+                "Tritanium": 200
+              }
+            }
+          ],
+          "ships": [
+            {
+              "id": "Venture",
+              "capacity": 400,
+              "speed": 4,
+              "rentPerHour": 1000
+            },
+            {
+              "id": "Epithal",
+              "capacity": 3000,
+              "speed": 2,
+              "rentPerHour": 500
+            }
+          ],
+          "minerals": [
+            "Tritanium",
+            "Pyerite",
+            "Mexallon",
+            "Isogen"
+          ],
+          "limits": {
+            "maxShips": 2,
+            "maxTime": 10000,
+            "maxVolume": 1000000,
+            "maxDistance": 1000,
+            "maxPrice": 1000000
+          }
+        }
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"valid\":true,\"errors\":{},\"request\":{\"contractType\":\"time\",\"limit\":6,\"beltName\":\"Пояс A\",\"ore\":\"Veldspar\",\"distance\":4,\"ships\":[\"Venture\"],\"placement\":\"shared\",\"taxPercent\":0,\"prices\":{\"Tritanium\":4,\"Pyerite\":10,\"Mexallon\":70,\"Isogen\":150}}}"
+          }
+        ],
+        "structuredContent": {
+          "valid": true,
+          "errors": {},
+          "request": {
+            "contractType": "time",
+            "limit": 6,
+            "beltName": "Пояс A",
+            "ore": "Veldspar",
+            "distance": 4,
+            "ships": [
+              "Venture"
+            ],
+            "placement": "shared",
+            "taxPercent": 0,
+            "prices": {
+              "Tritanium": 4,
+              "Pyerite": 10,
+              "Mexallon": 70,
+              "Isogen": 150
+            }
+          }
+        }
+      }
+    }
+  ]
+}

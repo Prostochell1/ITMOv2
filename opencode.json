@@ -18,5 +18,18 @@
         }
       }
     }
-  }
+  },
+  "mcpServers": {
+    "context7": {
+      "command": "context7",
+      "args": ["serve", "--stdio"]
+    },
+    "itmo-tools": {
+      "command": "python3",
+      "args": ["tools/itmo_tools/server.py"]
+    }
+  },
+  "plugin": [
+    ".opencode/plugins/after-write-make.js"
+  ]
 }
