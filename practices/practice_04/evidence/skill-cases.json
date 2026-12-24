@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-12-24T10:00:37.907Z",
+  "status": "PASS",
+  "total": 15,
+  "results": [
+    {
+      "name": "decimal comma",
+      "status": "PASS"
+    },
+    {
+      "name": "decimal dot",
+      "status": "PASS"
+    },
+    {
+      "name": "empty is not zero",
+      "status": "PASS"
+    },
+    {
+      "name": "multiple separators",
+      "status": "PASS"
+    },
+    {
+      "name": "mixed separators",
+      "status": "PASS"
+    },
+    {
+      "name": "exponent",
+      "status": "PASS"
+    },
+    {
+      "name": "hex",
+      "status": "PASS"
+    },
+    {
+      "name": "not finite",
+      "status": "PASS"
+    },
+    {
+      "name": "internal spaces",
+      "status": "PASS"
+    },
+    {
+      "name": "empty fleet",
+      "status": "PASS"
+    },
+    {
+      "name": "fleet at limit and duplicates",
+      "status": "PASS"
+    },
+    {
+      "name": "fleet order",
+      "status": "PASS"
+    },
+    {
+      "name": "fleet over limit",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown ship",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown ore",
+      "status": "PASS"
+    }
+  ]
+}
